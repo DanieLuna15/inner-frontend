@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0B1221;
+  --color-night-soft: #111A2E;
+  --color-night-elevated: #17223B;
+  --color-charcoal: #0A0E17;
+  --color-burgundy: #6E1D33;
+  --color-burgundy-light: #8C2743;
+  --color-warm: #F5F0E8;
+  --color-warm-muted: #B8B0A4;
+  --color-gold: #C8A96A;
+  --color-gold-soft: #DFC388;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0B1221;
+  color: #F5F0E8;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1221;
+}
+::-webkit-scrollbar-thumb {
+  background: #233150;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C8A96A;
+}
+
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-72px) scale(1.25);
+  }
+}
+
+@keyframes halo-ripple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-sway {
+  transform-origin: 110px 176px;
+  animation: gentle-sway 5.5s ease-in-out infinite;
+}
+
+.animate-float-up {
+  animation: float-up 2.2s ease-out forwards;
+}
+
+.animate-halo {
+  animation: halo-ripple 1.6s ease-out forwards;
+}
